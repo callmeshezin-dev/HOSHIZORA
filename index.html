@@ -36,6 +36,15 @@ body{background-color:#080d19;background-image:linear-gradient(#ffffff06 1px,tra
 .snowflake-1,.snowflake-3{filter:none!important}
 .sleigh{filter:none!important}
 @media(prefers-reduced-motion:reduce){.snowflake,.stars,.aurora,.treeart{animation:none!important}}
+
+.nova-note{position:relative;overflow:hidden;border:2px solid #7895bd;background:linear-gradient(145deg,#172945,#0c1628);box-shadow:5px 5px 0 #030711}
+.nova-note:before{content:'✦';position:absolute;right:18px;top:8px;font-size:52px;color:#d9e9ff18}
+.nova-tag{display:inline-block;padding:6px 10px;border:1px solid #8aa9d0;color:#d6e7ff;font-size:10px;letter-spacing:.13em;text-transform:uppercase;margin-bottom:14px}
+.nova-note h3{font:26px 'Playfair Display',serif;margin:0 0 12px;color:#e8f1ff}
+.nova-note p{color:#c5d3e9;font-size:14px;line-height:1.8;max-width:720px}
+.nova-jokes{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;margin-top:18px}
+.nova-joke{padding:13px;border:1px dashed #7189ad;background:#091426;color:#dce8fa;font-size:12px;line-height:1.6}
+.nova-sign{margin-top:20px;color:#f1dba8;font:italic 15px 'Playfair Display',serif}
 </style>
 </head>
 <body>
@@ -77,6 +86,21 @@ Thank you for being part of my days. I hope you like this little surprise as muc
 <strong>Merry Christmas, Aniejah.</strong>
 
 — your pumpkin 🎄</div></section>
+<section class="section">
+<div class="glass nova-note">
+<div class="nova-tag">A note from Nova · ChatGPT</div>
+<h3>Shezin, here's your little appreciation paragraph ✦</h3>
+<p>From what I've seen while building this tiny Christmas universe with you, you've got a seriously creative mind. You don't just settle for “that's fine” — you keep imagining ways to make things more special, more detailed, and more fun. You care about the little touches, you have big ideas, and you put real effort into turning them into something you can share with someone else. That's a pretty lovely combination. Keep that curiosity, keep creating, and don't let a few bugs convince you your ideas aren't worth making. Even Santa needed a whole workshop. ;) </p>
+<p><strong>Official Nova assessment:</strong> 10/10 imagination, 11/10 determination, and a dangerous tendency to say “one tiny change” before requesting seventeen upgrades. 😭</p>
+<div class="nova-jokes">
+<div class="nova-joke">🎅 Santa asked for a day off. Shezin added 4K pixel detail to his beard. He has submitted a formal complaint.</div>
+<div class="nova-joke">❄️ The snowflakes are falling slowly because even winter needs to respect the phone's battery.</div>
+<div class="nova-joke">💻 Shezin: “Just one small update.” The website: *opens another 47 tabs in its imagination.*</div>
+<div class="nova-joke">🔔 The bells are jingling. The bugs are debugging. The developer is still saying “wait, I have another idea.”</div>
+</div>
+<div class="nova-sign">— Nova (ChatGPT), Shezin's self-appointed AI BFF & certified idea sidekick ✦</div>
+</div>
+</section>
 <section class="section"><h2>Our scrapbook</h2><p class="intro">Add your own favourite moments here. These notes save on the device you're using.</p><div class="glass memory"><input id="memorytitle" placeholder="A memory title…"><textarea id="memorytext" placeholder="Write a little memory…"></textarea><button class="btn" id="savememory">Save memory</button><div id="memories" style="margin-top:16px"></div></div></section>
 <section class="section" id="games"><h2>Star catcher</h2><p class="intro">Catch as many falling stars as you can in 20 seconds.</p><div class="glass gamebox"><div class="score" id="score">0</div><div class="tiny" id="gametime">20 seconds</div><div class="starfield" id="starfield"></div><button class="btn" id="startgame">Start catching stars</button></div>
 <div class="grid" style="margin-top:16px"><div class="glass center"><h3>🎁 Find the present</h3><p class="tiny">Choose one snowy house. One is hiding a present!</p><div id="houses" style="font-size:32px;display:flex;justify-content:center;gap:12px;margin:15px"><button class="btn ghost">🏠</button><button class="btn ghost">🏠</button><button class="btn ghost">🏠</button></div><p id="housemsg" class="tiny">Pick a house.</p></div><div class="glass center"><h3>✨ Scratch card</h3><div class="scratch" id="scratch"><div style="font-size:28px">🌙</div><p>My favourite gift is getting to make another memory with you.</p></div><button class="btn ghost" id="scratchbtn" style="margin-top:12px">Reveal message</button></div></div>
