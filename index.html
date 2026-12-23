@@ -63,7 +63,7 @@ body{background-color:#080d19;background-image:linear-gradient(#ffffff06 1px,tra
 
 <section class="section star-lab" id="winter-corner">
 <h2>Winter play corner</h2><p class="lab-intro">A tiny winter corner to play with while we wait for Christmas.</p>
-<div class="lab-grid"><div class="lab-card" id="snow-card"><h3>❄ Wake the snow globe</h3><p>Give the quiet winter sky a little swirl of snow.</p><div class="star-count" id="snow-count">❄</div></div></section>
+<div class="lab-grid"><div class="lab-card" id="snow-card"><h3>❄ Wake the snow globe</h3><p>Give the quiet winter sky a little swirl of snow.</p><div class="star-count" id="snow-count">❄</div><button class="lab-action" id="snow-button">Make it snow</button><p class="lab-result" id="snow-result" aria-live="polite">The snow is resting...</p></div></div></section>
 
 <section class="section" id="nova-corner">
 <div class="glass nova-note">
@@ -155,5 +155,8 @@ function tone(freq,duration,volume,type='sine',when=0){const start=audio.current
 function playMusicBeat(){if(!audio||audio.state!=='running')return;const n=melody[noteIndex%melody.length];tone(n,.27,.095,'triangle');tone(n*2,.32,.027,'sine',.015);tone(n/2,.29,.022,'sine');if(noteIndex%3===0){tone(1567.98,.48,.035,'sine',.04);tone(2093,.38,.014,'sine',.08)}noteIndex++}
 $('#music').onclick=async()=>{if(!audio){audio=new (window.AudioContext||window.webkitAudioContext)();master=audio.createGain();master.gain.value=.42;master.connect(audio.destination)}if(playing){clearInterval(musicTimer);musicTimer=null;await audio.suspend();playing=false;$('#music').textContent='♫'}else{await audio.resume();playing=true;playMusicBeat();musicTimer=setInterval(playMusicBeat,330);$('#music').textContent='Ⅱ'}};
 
+
+/* Snow globe interaction */
+let snowBurst=0;$('#snow-button').addEventListener('click',()=>{snowBurst++;const layer=$('#snow');for(let i=0;i<18;i++){const f=document.createElement('span');f.className='snowflake snowflake-'+(i%5);f.innerHTML=snowShapes[i%5];f.style.left=(Math.random()*100)+'%';f.style.width=(7+Math.random()*10)+'px';f.style.height=f.style.width;f.style.opacity='.75';f.style.setProperty('--drift',(Math.random()*120-60)+'px');f.style.animationDuration=(3+Math.random()*3)+'s';f.style.animationDelay=(Math.random()*.4)+'s';layer.append(f);setTimeout(()=>f.remove(),7000)}$('#snow-result').textContent='Snow globe awakened '+snowBurst+' '+(snowBurst===1?'time':'times')+'!';$('#snow-card').classList.add('glow');setTimeout(()=>$('#snow-card').classList.remove('glow'),700)});
 </script>
 </body></html>
